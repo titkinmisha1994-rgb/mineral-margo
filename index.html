@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mineral Margo — браслеты из натуральных камней под заказ</title>
+<meta name="claude:search" content="A bilingual Russian and English storefront website for handmade natural stone bracelets made to order. Visitors switch language, browse bracelet styles with prices in rubles or euros, read how ordering works and send a request form. Soft light layout with large product photos, like a small jewellery shop landing page.">
+<meta name="description" content="Браслеты из натуральных камней под заказ: подбор по дате рождения, сборка по размеру запястья в Ереване, доставка по миру.">
+<meta property="og:title" content="Mineral Margo — stone bracelets made to order">
+<meta property="og:description" content="Choose your stones. Made to your wrist size in Yerevan. Shipped worldwide.">
+<meta property="og:image" content="hero.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+<style>
+.header-right{justify-self:end;display:flex;gap:10px;align-items:center}
+.lang{background:none;border:1px solid var(--line);color:var(--ink);font-family:var(--sans);font-size:12px;letter-spacing:.08em;padding:10px 12px;cursor:pointer;min-height:40px}
+.lang:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+@media (max-width:760px){.lang{padding:8px 10px}}
+</style>
+</head>
+<body>
+
+<p class="topbar cap" data-t="topbar"></p>
+
+<header class="header">
+  <button class="menu-btn cap" aria-expanded="false" aria-controls="nav" data-t="menu"></button>
+  <nav id="nav" class="nav" aria-label="Main">
+    <a class="cap" href="#styles" data-t="nav_styles"></a>
+    <a class="cap" href="#podbor" data-t="nav_podbor"></a>
+    <a class="cap" href="articles.html" data-t="nav_articles"></a>
+    <a class="cap" href="#info" data-t="nav_shipping"></a>
+    <a class="cap" href="#reviews" data-t="nav_reviews"></a>
+  </nav>
+  <a class="logo serif" href="#top">Mineral Margo</a>
+  <div class="header-right">
+    <button class="lang cap" id="lang-btn" type="button" aria-label="Switch language"></button>
+    <a class="btn btn--small cap header-cta" href="#order" data-t="cta_order"></a>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <div class="hero__img"><img src="hero.jpg" alt="Moss agate and amethyst bracelet on a wooden slice"></div>
+  <div class="hero__text">
+    <p class="cap accent" data-t="hero_kicker"></p>
+    <h1 class="serif" data-t="hero_h1"></h1>
+    <p class="muted lead" data-t="hero_lead"></p>
+    <dl class="facts">
+      <div><dt class="cap" data-t="f_price"></dt><dd data-t="f_price_val"></dd></div>
+      <div><dt class="cap" data-t="f_ready"></dt><dd data-t="f_ready_val"></dd></div>
+      <div><dt class="cap" data-t="f_delivery"></dt><dd data-t="f_delivery_val"></dd></div>
+    </dl>
+    <div class="actions">
+      <a class="btn cap" href="#order" data-t="btn_order"></a>
+      <a class="btn btn--ghost cap" href="#styles" data-t="btn_styles"></a>
+    </div>
+  </div>
+</section>
+
+<section id="styles" class="section">
+  <div class="section__head">
+    <div><p class="cap accent" data-t="step1"></p><h2 class="serif" data-t="styles_h"></h2></div>
+    <p class="muted small" data-t="styles_note"></p>
+  </div>
+  <div class="grid" id="styles-grid"></div>
+</section>
+
+<section class="section section--tint">
+  <h2 class="serif" data-t="how_h"></h2>
+  <ol class="steps">
+    <li><span class="serif num">01</span><span class="cap" data-t="s1"></span><span class="muted small" data-t="s1d"></span></li>
+    <li><span class="serif num">02</span><span class="cap" data-t="s2"></span><span class="muted small" data-t="s2d"></span></li>
+    <li><span class="serif num">03</span><span class="cap" data-t="s3"></span><span class="muted small" data-t="s3d"></span></li>
+    <li><span class="serif num">04</span><span class="cap" data-t="s4"></span><span class="muted small" data-t="s4d"></span></li>
+  </ol>
+</section>
+
+<section id="podbor" class="section section--tint">
+  <div class="section__head">
+    <div><p class="cap accent" data-t="pod_kicker"></p><h2 class="serif" data-t="pod_h"></h2></div>
+    <p class="muted small" data-t="pod_note"></p>
+  </div>
+  <form id="podbor-form" class="form" novalidate>
+    <label><span data-t="l_name"></span><input name="name" type="text" autocomplete="name" required></label>
+    <label><span data-t="pod_birth"></span><input name="birth" type="date" required></label>
+    <label><span data-t="pod_wish"></span><select name="wish" id="wish-select"></select></label>
+    <label><span data-t="l_contact"></span><input name="contact" type="text" required placeholder="@yourname"></label>
+    <label class="span2"><span data-t="pod_more"></span><textarea name="more" rows="3" id="pod-more"></textarea></label>
+    <button class="btn cap" type="submit" data-t="pod_submit"></button>
+    <p class="form__error small" id="pod-error" hidden data-t="pod_err"></p>
+  </form>
+  <div class="done" id="pod-done" hidden>
+    <h3 class="serif" data-t="done_h"></h3>
+    <p class="muted" id="pod-done-text"></p>
+    <pre class="done__msg" id="pod-done-msg"></pre>
+    <div class="actions">
+      <a class="btn cap" data-link="instagram" target="_blank" rel="noopener" data-t="open_ig"></a>
+      <a class="btn btn--ghost cap" data-link="telegram" target="_blank" rel="noopener" data-t="open_tg"></a>
+    </div>
+  </div>
+</section>
+
+<section id="order" class="section order">
+  <div class="order__main">
+    <p class="cap accent" data-t="step2"></p>
+    <h2 class="serif" data-t="order_h"></h2>
+    <p class="muted" data-t="order_p"></p>
+
+    <form id="order-form" class="form" novalidate>
+      <label><span data-t="l_style"></span><select name="style" id="style-select" required></select></label>
+      <label><span data-t="l_wrist"></span><input name="wrist" type="number" min="12" max="25" step="0.5" placeholder="16" required></label>
+      <label><span data-t="l_bead"></span><select name="bead"><option>6 mm</option><option>8 mm</option><option selected>10 mm</option><option>12 mm</option><option data-t="o_notsure"></option></select></label>
+      <label><span data-t="l_for"></span><select name="for"><option data-t="o_me"></option><option data-t="o_gift"></option></select></label>
+      <label><span data-t="l_name"></span><input name="name" type="text" autocomplete="name" required></label>
+      <label><span data-t="l_contact"></span><input name="contact" type="text" required placeholder="@yourname"></label>
+      <label class="span2"><span data-t="l_wishes"></span><textarea name="wishes" rows="3" id="wishes"></textarea></label>
+      <button class="btn cap" type="submit" data-t="submit"></button>
+      <p class="form__error small" id="form-error" hidden data-t="form_err"></p>
+    </form>
+
+    <div class="done" id="form-done" hidden>
+      <h3 class="serif" data-t="done_h"></h3>
+      <p class="muted" id="done-text"></p>
+      <pre class="done__msg" id="done-msg"></pre>
+      <div class="actions">
+        <a class="btn cap" data-link="instagram" target="_blank" rel="noopener" data-t="open_ig"></a>
+        <a class="btn btn--ghost cap" data-link="telegram" target="_blank" rel="noopener" data-t="open_tg"></a>
+      </div>
+    </div>
+  </div>
+
+  <aside id="ready" class="ready">
+    <p class="cap" data-t="ready_title"></p>
+    <div id="ready-list"></div>
+    <p class="cap small"><span data-t="prefer_chat"></span> <a class="u" data-link="instagram" target="_blank" rel="noopener">Instagram</a> · <a class="u" data-link="telegram" target="_blank" rel="noopener">Telegram</a></p>
+  </aside>
+</section>
+
+<section id="reviews" class="section reviews">
+  <div class="reviews__photos" id="review-photos"></div>
+  <div class="reviews__quote">
+    <p class="cap accent" data-t="reviews_kicker"></p>
+    <p class="serif quote"><em id="review-quote"></em></p>
+    <p class="muted small">— <span id="review-author"></span></p>
+    <a class="u cap" data-link="instagram" target="_blank" rel="noopener" data-t="all_reviews"></a>
+  </div>
+</section>
+
+<section id="info" class="info">
+  <div><p class="cap" data-t="i_size"></p><p class="muted small" data-t="i_size_t"></p></div>
+  <div><p class="cap" data-t="i_care"></p><p class="muted small" data-t="i_care_t"></p></div>
+  <div><p class="cap" data-t="i_ship"></p><p class="muted small" id="shipping"></p></div>
+  <div><p class="cap" data-t="i_pay"></p><p class="muted small" id="payment"></p></div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <span class="small" data-t="footer"></span>
+  <span class="cap small"><a data-link="instagram" target="_blank" rel="noopener">Instagram</a> · <a data-link="telegram" target="_blank" rel="noopener">Telegram</a> · <a data-link="telegramChannel" target="_blank" rel="noopener" data-t="tg_channel"></a> · <a data-link="email">Email</a></span>
+</footer>
+
+<script src="data.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

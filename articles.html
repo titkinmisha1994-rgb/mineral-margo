@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Статьи о камнях — Mineral Margo</title>
+<meta name="claude:search" content="The journal page of a handmade stone bracelet shop: articles about natural stones in Russian and English, such as how to tell citrine from heated amethyst, stone versus glass, and lava beads. Light layout with large photos and a language switch.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+<style>
+.header-right{justify-self:end;display:flex;gap:10px;align-items:center}
+.lang{background:none;border:1px solid var(--line);color:var(--ink);font-family:var(--sans);font-size:12px;letter-spacing:.08em;padding:10px 12px;cursor:pointer;min-height:40px}
+.sample{font-size:13px;color:var(--mute);margin:0 0 18px}
+.article{max-width:720px;margin:0 auto}
+.article__img{aspect-ratio:16/9;overflow:hidden;margin:18px 0 24px;background:var(--bg2)}
+.article__img img{width:100%;height:100%;object-fit:cover}
+.article h1{font-size:clamp(32px,5vw,48px);line-height:1.08;margin:6px 0 14px}
+.article p{font-size:17px;line-height:1.65;margin:0 0 16px}
+.article .lead{font-size:19px;color:var(--mute)}
+.back{display:inline-block;margin-top:10px}
+</style>
+</head>
+<body>
+<header class="header">
+  <a class="cap" href="index.html" id="home-link">← Mineral Margo</a>
+  <a class="logo serif" href="index.html">Mineral Margo</a>
+  <div class="header-right">
+    <button class="lang cap" id="lang-btn" type="button" aria-label="Switch language"></button>
+    <a class="btn btn--small cap header-cta" href="index.html#order" id="cta"></a>
+  </div>
+</header>
+
+<main>
+  <section class="section" id="list">
+    <div class="section__head">
+      <div><p class="cap accent" id="kicker"></p><h2 class="serif" id="list-h"></h2></div>
+      <p class="muted small" id="list-note"></p>
+    </div>
+    <p class="sample" id="sample"></p>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section class="section" id="reader" hidden>
+    <article class="article">
+      <p class="cap accent" id="a-tag"></p>
+      <h1 class="serif" id="a-title"></h1>
+      <p class="lead" id="a-lead"></p>
+      <div class="article__img"><img id="a-img" alt=""></div>
+      <div id="a-body"></div>
+      <a class="btn cap" href="index.html#podbor" id="a-cta"></a>
+      <br><a class="u cap back" href="#" id="a-back"></a>
+    </article>
+  </section>
+</main>
+
+<footer class="footer">
+  <span class="small" id="foot"></span>
+  <span class="cap small"><a href="https://www.instagram.com/mineral.margo/" target="_blank" rel="noopener">Instagram</a> · <a href="https://t.me/mineralmargo" target="_blank" rel="noopener">Telegram</a></span>
+</footer>
+
+<script src="articles.js"></script>
+<script>
+{
+  const T = {
+    ru: { lang: "EN", cta: "Заказать браслет", kicker: "Журнал", h: "Статьи о камнях", note: "Как отличить натуральный камень, откуда он берётся и как его носить.", sample: "Это примеры статей — чтобы показать формат.", read: "Читать →", back: "← Все статьи", acta: "Подобрать камни для себя", foot: "Создано руками Марго — специально для вас", title: "Статьи о камнях — Mineral Margo" },
+    en: { lang: "RU", cta: "Order a bracelet", kicker: "Journal", h: "Stories about stones", note: "How to tell a natural stone, where it comes from and how to wear it.", sample: "These are sample articles to show the format.", read: "Read →", back: "← All articles", acta: "Get stones picked for you", foot: "Handmade by Margo — especially for you", title: "Journal — Mineral Margo" },
+  };
+  const $ = (s) => document.querySelector(s);
+  const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  let lang = "ru";
+  try { lang = localStorage.getItem("mm-lang") || ((navigator.language || "").toLowerCase().startsWith("ru") ? "ru" : "en"); } catch (_) {}
+  if (!T[lang]) lang = "ru";
+
+  function render() {
+    const t = T[lang];
+    document.documentElement.lang = lang; document.title = t.title;
+    $("#lang-btn").textContent = t.lang; $("#cta").textContent = t.cta;
+    $("#kicker").textContent = t.kicker; $("#list-h").textContent = t.h; $("#list-note").textContent = t.note;
+    $("#sample").textContent = t.sample; $("#foot").textContent = t.foot;
+    $("#a-back").textContent = t.back; $("#a-cta").textContent = t.acta;
+    $("#grid").innerHTML = window.ARTICLES.map((a) => `<a class="card" href="#${a.id}">
+      <div class="card__img"><img src="${a.photo}" alt="" loading="lazy"></div>
+      <div><span class="cap">${esc(a.tag[lang])}</span><br><span class="serif card__name">${esc(a.title[lang])}</span><br><span class="muted small">${esc(a.lead[lang])}</span></div>
+      <span class="cap">${t.read}</span></a>`).join("");
+    show();
+  }
+
+  function show() {
+    const id = location.hash.slice(1);
+    const a = window.ARTICLES.find((x) => x.id === id);
+    $("#list").hidden = !!a; $("#reader").hidden = !a;
+    if (!a) return;
+    $("#a-tag").textContent = a.tag[lang]; $("#a-title").textContent = a.title[lang]; $("#a-lead").textContent = a.lead[lang];
+    $("#a-img").src = a.photo;
+    $("#a-body").innerHTML = a.body[lang].map((p) => `<p>${esc(p)}</p>`).join("");
+    window.scrollTo(0, 0);
+  }
+
+  $("#a-back").addEventListener("click", (e) => { e.preventDefault(); history.replaceState(null, "", location.pathname); show(); });
+  $("#lang-btn").addEventListener("click", () => { lang = lang === "ru" ? "en" : "ru"; try { localStorage.setItem("mm-lang", lang); } catch (_) {} render(); });
+  window.addEventListener("hashchange", show);
+  render();
+}
+</script>
+</body>
+</html>
