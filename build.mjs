@@ -15,7 +15,7 @@ const BASE = fs.existsSync(new URL("CNAME", import.meta.url))
   ? `https://${read("CNAME").trim()}/` : "https://titkinmisha1994-rgb.github.io/mineral-margo/";
 
 const w = {}; w.window = w; vm.createContext(w);
-for (const f of ["data.js", "articles.js", "texts.js", "render.js"]) vm.runInContext(read(f), w);
+for (const f of ["data.js", "articles.js", "texts.js", "render.js", "privacy.js"]) vm.runInContext(read(f), w);
 const { TEXTS: T, MM, SITE, ARTICLES, REVIEWS } = w, { esc } = MM;
 
 const META = {
@@ -64,9 +64,6 @@ ${alternates(path)}
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#1D7C77">
 <link rel="icon" href="${root}favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@400;500&display=swap">
 <link rel="stylesheet" href="${root}style.css">
 ${head}</head>
 <body>
@@ -110,7 +107,7 @@ ${inner}
 </main>
 <footer class="footer">
   <span class="small">${t.footer}</span>
-  <span class="cap small"><a href="${SITE.instagram}" target="_blank" rel="noopener">Instagram</a> · <a href="${SITE.telegramChannel}" target="_blank" rel="noopener">Telegram</a></span>
+  <span class="cap small"><a href="${SITE.instagram}" target="_blank" rel="noopener">Instagram</a> · <a href="${SITE.telegramChannel}" target="_blank" rel="noopener">Telegram</a> · <a href="${up}privacy/">${t.privacy}</a></span>
 </footer>
 `;
   write(`${lang}/articles/index.html`, page({ lang, path: "articles/", title: m.jTitle, desc: m.jDesc, photo: "stones.jpg",
@@ -125,6 +122,10 @@ ${inner}
       <div><span class="cap">${esc(a.tag[lang])}</span><br><span class="serif card__name">${esc(a.title[lang])}</span><br><span class="muted small">${esc(a.lead[lang])}</span></div>
       <span class="cap">${m.read}</span></a>`).join("")}</div>
 </section>`) }));
+  // Политика конфиденциальности
+  const pv = w.PRIVACY[lang];
+  write(`${lang}/privacy/index.html`, page({ lang, path: "privacy/", title: `${pv.title} — Mineral Margo`, desc: pv.desc, photo: "hero.jpg",
+    body: frame("../", `../../${m.other}/privacy/`, `<section class="section">\n  <article class="article policy">\n    <h1 class="serif">${pv.title}</h1>\n    <p class="muted small">${pv.date}</p>\n    ${pv.body(SITE)}\n  </article>\n</section>`) }));
   for (const a of ARTICLES) write(`${lang}/articles/${a.id}/index.html`, page({ lang, path: `articles/${a.id}/`, type: "article",
     title: `${a.title[lang]} — Mineral Margo`, desc: a.lead[lang], photo: a.photo,
     body: frame("../../", `../../../${m.other}/articles/${a.id}/`, `<section class="section">
@@ -174,7 +175,7 @@ write("articles.html", redirect(`var ids = ${JSON.stringify(ARTICLES.map((a) => 
 
 // sitemap.xml и robots.txt
 const today = new Date().toISOString().slice(0, 10);
-const paths = ["", "articles/", ...ARTICLES.map((a) => `articles/${a.id}/`)];
+const paths = ["", "articles/", "privacy/", ...ARTICLES.map((a) => `articles/${a.id}/`)];
 const alt = (p) => ["ru", "en"].map((l) => `<xhtml:link rel="alternate" hreflang="${l}" href="${BASE}${l}/${p}"/>`).join("");
 write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">

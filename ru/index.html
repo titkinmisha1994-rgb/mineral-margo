@@ -22,9 +22,6 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#1D7C77">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@400;500&display=swap">
 <link rel="stylesheet" href="../style.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Mineral Margo","url":"https://titkinmisha1994-rgb.github.io/mineral-margo/ru/","logo":"https://titkinmisha1994-rgb.github.io/mineral-margo/logo.svg","image":"https://titkinmisha1994-rgb.github.io/mineral-margo/hero.jpg","description":"Браслеты из натуральных камней под заказ: подбор по дате рождения, сборка по размеру запястья в Ереване, доставка по миру.","email":"mineral.margo@gmail.com","sameAs":["https://www.instagram.com/mineral.margo/","https://t.me/mineralmargo"]}</script>
 </head>
@@ -136,6 +133,7 @@
     <label><span data-t="pod_wish">Что для вас важно сейчас</span><select name="wish" id="wish-select"><option>Спокойствие и гармония</option><option>Защита</option><option>Энергия и уверенность</option><option>Любовь и отношения</option><option>Деньги и дело</option><option>Пока не знаю — помогите</option></select></label>
     <label><span data-t="l_contact">Instagram, Telegram или email</span><input name="contact" type="text" required placeholder="@yourname"></label>
     <label class="span2"><span data-t="pod_more">Расскажите подробнее (по желанию)</span><textarea name="more" rows="3" id="pod-more"></textarea></label>
+    <label class="agree"><input type="checkbox" name="agree" value="1" required><span data-t="agree">Я соглашаюсь на обработку персональных данных в соответствии с <a href="privacy/" target="_blank">Политикой конфиденциальности</a></span></label>
     <button class="btn cap" type="submit" data-t="pod_submit">Хочу подбор</button>
     <p class="form__error small" id="pod-error" hidden data-t="pod_err">Заполните имя, дату рождения и контакт.</p>
   </form>
@@ -164,6 +162,7 @@
       <label><span data-t="l_name">Ваше имя</span><input name="name" type="text" autocomplete="name" required></label>
       <label><span data-t="l_contact">Instagram, Telegram или email</span><input name="contact" type="text" required placeholder="@yourname"></label>
       <label class="span2"><span data-t="l_wishes">Пожелания</span><textarea name="wishes" rows="3" id="wishes" placeholder="Цвета, повод, всё, что важно знать Марго…"></textarea></label>
+      <label class="agree"><input type="checkbox" name="agree" value="1" required><span data-t="agree">Я соглашаюсь на обработку персональных данных в соответствии с <a href="privacy/" target="_blank">Политикой конфиденциальности</a></span></label>
       <button class="btn cap" type="submit" data-t="submit">Отправить заявку</button>
       <p class="form__error small" id="form-error" hidden data-t="form_err">Заполните стиль, обхват запястья, имя и контакт.</p>
     </form>
@@ -207,7 +206,7 @@
 
 <footer class="footer">
   <span class="small" data-t="footer">Создано руками Марго — специально для вас</span>
-  <span class="cap small"><a data-link="instagram" href="https://www.instagram.com/mineral.margo/" target="_blank" rel="noopener">Instagram</a> · <a data-link="telegram" href="https://t.me/mineral_margo" target="_blank" rel="noopener">Telegram</a> · <a data-link="telegramChannel" href="https://t.me/mineralmargo" target="_blank" rel="noopener" data-t="tg_channel">Telegram-канал</a> · <a data-link="email" href="mailto:mineral.margo@gmail.com">Email</a></span>
+  <span class="cap small"><a data-link="instagram" href="https://www.instagram.com/mineral.margo/" target="_blank" rel="noopener">Instagram</a> · <a data-link="telegram" href="https://t.me/mineral_margo" target="_blank" rel="noopener">Telegram</a> · <a data-link="telegramChannel" href="https://t.me/mineralmargo" target="_blank" rel="noopener" data-t="tg_channel">Telegram-канал</a> · <a data-link="email" href="mailto:mineral.margo@gmail.com">Email</a> · <a href="privacy/" data-t="privacy">Политика конфиденциальности</a></span>
 </footer>
 
 <script src="../data.js"></script>

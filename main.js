@@ -52,8 +52,9 @@
     const t = T[lang];
     const d = Object.fromEntries(new FormData(form));
     const ok = d.style && d.wrist && d.name.trim() && d.contact.trim();
-    $("#form-error").hidden = !!ok;
-    if (!ok) return;
+    $("#form-error").textContent = ok ? t.agree_err : t.form_err;
+    $("#form-error").hidden = !!(ok && d.agree);
+    if (!ok || !d.agree) return;
     const msg = t.msg(d);
 
     let sent = false;
@@ -79,8 +80,9 @@
     const t = T[lang];
     const d = Object.fromEntries(new FormData(pform));
     const ok = d.name.trim() && d.birth && d.contact.trim();
-    $("#pod-error").hidden = !!ok;
-    if (!ok) return;
+    $("#pod-error").textContent = ok ? t.agree_err : t.pod_err;
+    $("#pod-error").hidden = !!(ok && d.agree);
+    if (!ok || !d.agree) return;
     const msg = t.pod_msg(d);
     let sent = false;
     if (S.formEndpoint) {
