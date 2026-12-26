@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://titkinmisha1994-rgb.github.io/mineral-margo/sitemap.xml

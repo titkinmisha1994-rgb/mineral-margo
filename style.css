@@ -143,3 +143,41 @@ p { margin: 0; }
   .info { grid-template-columns: 1fr; }
   .info > div + div { border-left: 0; border-top: 1px solid var(--line); }
 }
+
+/* Логотип-картинка: чтобы заменить на настоящий, положите новый logo.svg вместо старого */
+.logo img { width: auto; height: 30px; object-fit: contain; margin: 0 auto; }
+.header-right { justify-self: end; display: flex; gap: 10px; align-items: center; }
+.lang { border: 1px solid var(--line); padding: 10px 12px; min-height: 40px; display: inline-flex; align-items: center; }
+.lang:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+
+/* Статьи */
+.section h1.h2 { font-size: clamp(36px, 4vw, 50px); }
+.sample { font-size: 13px; color: var(--mute); }
+.article { max-width: 720px; margin: 0 auto; }
+.article__img { aspect-ratio: 16 / 9; overflow: hidden; margin: 18px 0 24px; background: var(--bg2); }
+.article h1 { font-size: clamp(32px, 5vw, 48px); line-height: 1.08; margin: 6px 0 14px; }
+.article p { font-size: 17px; line-height: 1.65; margin: 0 0 16px; }
+.article p.cap { font-size: 12px; }
+.article .lead { font-size: 19px; color: var(--mute); max-width: none; }
+.back { display: inline-block; margin-top: 24px; }
+
+/* Выбор языка на корневой странице */
+.choose { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px; padding: var(--pad); text-align: center; }
+.choose img { width: 260px; height: auto; }
+.choose .btn { margin: 6px; }
+
+@media (max-width: 720px) {
+  .logo img { height: 21px; }
+  .lang { padding: 8px 10px; }
+  .wide { display: none; }
+}
+
+/* Средние экраны: меню сворачивается раньше, чтобы не прижималось к логотипу */
+.header { column-gap: 28px; }
+@media (max-width: 1180px) {
+  .menu-btn { display: block; }
+  .nav { display: none; position: absolute; top: 100%; left: 0; right: 0; background: var(--bg); flex-direction: column; gap: 0; border-bottom: 1px solid var(--line); }
+  .nav.open { display: flex; }
+  .nav a { padding: 16px var(--pad); border-top: 1px solid var(--line); }
+}
+@media (max-width: 720px) { .header { column-gap: 12px; } }
