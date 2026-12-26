@@ -1,0 +1,31 @@
+# Сайт пересобирается сам после каждой правки цен, текстов и статей
+name: Сборка сайта
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency: sborka
+jobs:
+  sborka:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node build.mjs
+      - name: Сохранить собранные страницы
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -z "$(git status --porcelain)" ]; then echo "Уже собрано"; exit 0; fi
+          git config user.name "Автосборка"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Автосборка страниц"
+          git push
+          gh api -X POST "repos/${{ github.repository }}/pages/builds"
